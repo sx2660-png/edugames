@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Optional: 原始文档较大，内容已整理到 README 和 data/*.json，可不推送到 GitHub
+# 若需要保留在仓库中，可注释掉下面一行
+*.docx
