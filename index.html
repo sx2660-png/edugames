@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Games — Curated collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #fff;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --accent: #e85d3a;
+      --accent-soft: #ffebe6;
+      --green: #2d8f6f;
+      --green-soft: #e6f5f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+    .subtitle { color: var(--muted); margin: 0 0 2rem; font-size: 1rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      font: inherit;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background 0.2s, color 0.2s;
+    }
+    .tabs button:hover { background: var(--accent-soft); color: var(--accent); }
+    .tabs button.active { background: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card-list { display: flex; flex-direction: column; gap: 1rem; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+    .card a { color: inherit; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .card-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0 0 0.35rem;
+    }
+    .card-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.95rem; color: var(--text); margin: 0; }
+    .card .url {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      background: var(--green-soft);
+      color: var(--green);
+      margin-right: 0.35rem;
+      margin-top: 0.35rem;
+    }
+    .loading { text-align: center; padding: 2rem; color: var(--muted); }
+    .error { padding: 1rem; background: #fee; color: #c00; border-radius: var(--radius); margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Educational Games</h1>
+    <p class="subtitle">Curated websites and featured games for PreK–6 and beyond</p>
+
+    <div class="tabs">
+      <button type="button" class="active" data-panel="collections">Website collections</button>
+      <button type="button" data-panel="games">Featured games</button>
+    </div>
+
+    <div id="error" class="error" style="display: none;"></div>
+
+    <div id="panel-collections" class="panel active">
+      <div id="collections-list" class="card-list">
+        <div class="loading">Loading collections…</div>
+      </div>
+    </div>
+
+    <div id="panel-games" class="panel">
+      <div id="games-list" class="card-list">
+        <div class="loading">Loading games…</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLLECTIONS = [{"name":"ABCya","url":"https://www.abcya.com","description":"Large collection of games for PreK–6 covering math, reading, typing, and logic, with lots of \"just for fun\" options mixed in.","focus":["PreK-6","math","reading","typing","logic"]},{"name":"FunBrain","url":"https://www.funbrain.com/games","description":"Free games, videos, and books for kids that reinforce math, reading, grammar, science, and more.","focus":["math","reading","grammar","science"]},{"name":"Education.com","url":"https://www.education.com/resources/games/","description":"Big library of skill-based games by grade and skill (math, reading, coding, etc.), often used alongside printable worksheets and activities. The math games on this website are quite good.","focus":["math","reading","coding","by grade"]},{"name":"Starfall","url":"https://www.starfall.com/h/","description":"Phonics-focused games, songs, and books, especially strong for pre-K to early elementary; some content free, more with a low-cost membership.","focus":["phonics","pre-K","early elementary"]},{"name":"PBS Kids","url":"https://pbskids.org","description":"Friendly games featuring characters like Curious George and Daniel Tiger that weave early literacy, math, and social-emotional learning into play.","focus":["literacy","math","social-emotional"]},{"name":"Google Arts & Culture","url":"https://artsandculture.google.com/play","description":"Art and culture experiments and games.","focus":["art","culture"]},{"name":"Chrome Music Lab","url":"https://musiclab.chromeexperiments.com/Experiments","description":"Music and sound experiments.","focus":["music","sound"]},{"name":"Toy Theater","url":"https://toytheater.com/category/create/art/","description":"Art and creative activities.","focus":["art","create"]},{"name":"Music Matters Blog","url":"https://musicmattersblog.com/category/on-line-resources/","description":"Blog that specializes in music teaching and online resources.","focus":["music","teaching"]}];
+    const GAMES = [{"id":"1","name":"ABC and 123 Magnets","url":"https://www.abcya.com/games/alphabet_number_magnets","source":"ABCya","description":"When you use the magnets to decorate the refrigerator, the system will automatically pronounce the word for you.","category":"letters-numbers"},{"id":"2","name":"States Of Play","url":"https://www.funbrain.com/games","source":"FunBrain","description":"Explore America the Fun Way! Choose different modes and learn about the division of the states in the US.","category":"social-studies"},{"id":"3","name":"Don't Gross Out the World","url":"https://www.funbrain.com/games/dont-gross-out-the-world","source":"FunBrain","description":"Learn about dining customs from around the world in this updated version of a classic game.","category":"culture"},{"id":"4","name":"Gem Mining: Converting Improper and Proper Fractions","url":"https://www.education.com/game/improper-proper-fraction-conversions/","source":"Education.com","description":"Help Birdee uncover gems by tapping rocks to match the mixed number shown. Practice halves, thirds, quarters, fifths, sixths, and eighths. Key math skill for fourth and fifth grade.","category":"math"},{"id":"5","name":"Graphing Points to Find Treasure","url":"https://www.education.com/game/treasure-map-graphing/","source":"Education.com","description":"Practice graphing positive and negative integers in all four quadrants. Enter (x, y) coordinates to help the pirate find his lost crew and treasure—sixth-grade math.","category":"math"},{"id":"6","name":"Step It Out","url":"https://pbskids.org","source":"PBS Kids","description":"Teaching children how to handle daily chores with strong animation and practical scenarios. Mistakes have consequences.","category":"life-skills"},{"id":"7","name":"Thank U Maker","url":"https://pbskids.org/games/play/thank-u-maker/1822647","source":"PBS Kids","description":"Create \"thank you\" cards and learn about the selfless work of social workers in society.","category":"social-emotional"},{"id":"8","name":"Moving Scripts: Sanskrit Devanagari Edition","url":"https://artsandculture.google.com/experiment/moving-scripts-sanskrit-devanagari-edition/3AEafY5OGN1Tvg","source":"Google Arts & Culture","description":"Sanskrit is one of the oldest language systems. See, hear, and feel the elemental energy in these ancient characters.","category":"language-culture"},{"id":"9","name":"The Journey of the Spanish Words","url":"https://artsandculture.google.com/experiment/the-journey-of-the-spanish-words/2gGaRhYOHmIpBA","source":"Google Arts & Culture","description":"Explore how the uses and meanings of some Spanish words vary according to regions.","category":"language-culture"},{"id":"10","name":"Mice In The Museum","url":"https://artsandculture.google.com/experiment/mice-in-the-museum/cgFauCYvmS5XGQ","source":"Google Arts & Culture","description":"An AI audio experiment following two curious mice exploring museums and discussing art.","category":"art"},{"id":"11","name":"Chrome Music Lab – Kandinsky","url":"https://musiclab.chromeexperiments.com/Kandinsky/","source":"Chrome Music Lab","description":"Combining painting and music; a very good early education game.","category":"music-art"},{"id":"12","name":"Doodle Hokusai","url":"https://toytheater.com/doodle-hokusai/","source":"Toy Theater","description":"Create pictures by imitating the color schemes of famous paintings to enhance children's color perception skills.","category":"art"},{"id":"13","name":"Mad Minute Music 2","url":"http://secondrunnerup.com/mmm2/","source":"secondrunnerup.com","description":"Music practice game.","category":"music"}];
+
+    function renderCollections(data) {
+      const el = document.getElementById('collections-list');
+      el.innerHTML = data.map(c => `
+        <article class="card">
+          <a href="${escapeAttr(c.url)}" target="_blank" rel="noopener">
+            <h3 class="card-title">${escapeHtml(c.name)}</h3>
+            <p class="card-desc">${escapeHtml(c.description)}</p>
+            ${(c.focus && c.focus.length) ? '<div>' + c.focus.map(f => `<span class="tag">${escapeHtml(f)}</span>`).join('') + '</div>' : ''}
+            <span class="url">${escapeHtml(c.url)}</span>
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function renderGames(data) {
+      const el = document.getElementById('games-list');
+      el.innerHTML = data.map(g => `
+        <article class="card">
+          <a href="${escapeAttr(g.url)}" target="_blank" rel="noopener">
+            <h3 class="card-title">${escapeHtml(g.name)}</h3>
+            <p class="card-meta">${escapeHtml(g.source)}${g.category ? ' · ' + escapeHtml(g.category) : ''}</p>
+            <p class="card-desc">${escapeHtml(g.description)}</p>
+            <span class="url">${escapeHtml(g.url)}</span>
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g, '&quot;');
+    }
+
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+      });
+    });
+
+    renderCollections(COLLECTIONS);
+    renderGames(GAMES);
+  </script>
+</body>
+</html>
